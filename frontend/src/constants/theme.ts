@@ -1,65 +1,61 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
+// Sistema de diseño de HugzUp: coral cálido + cielo nocturno.
+import type { ViewStyle } from 'react-native';
 
-import '@/global.css';
-
-import { Platform } from 'react-native';
-
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+export const C = {
+  coral: '#FF6B5B',
+  coralDark: '#E5503F',
+  peach: '#FF9A76',
+  rose: '#F0507A',
+  coralSoft: '#FFEDE9',
+  coralBg: '#FFF6F3',
+  ink: '#1F1A1C',
+  inkSoft: '#6B6064',
+  inkMuted: '#A79EA1',
+  line: '#F0E8E5',
+  white: '#FFFFFF',
+  bg: '#FAF7F5',
+  gold: '#F2B33D',
+  goldDark: '#D99413',
+  goldSoft: '#FFF5DE',
+  night: '#0B0A1F',
+  nightSoft: '#1A1636',
+  violet: '#7C5CFF',
+  violetSoft: '#EFEBFF',
+  teal: '#18B5A4',
+  tealSoft: '#E1F6F3',
+  green: '#2E9D6A',
+  greenSoft: '#E3F5EC',
+  danger: '#D64545',
+  dangerSoft: '#FDECEC',
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export const G = {
+  brand: ['#FF8A65', '#FF5E62'] as const,
+  sunset: ['#FFA07A', '#FF6B5B', '#F0507A'] as const,
+  gold: ['#FFD27A', '#F2A93B'] as const,
+  night: ['#05041A', '#120F35', '#2A1A4A'] as const,
+  violet: ['#8F7BFF', '#6A4CF0'] as const,
+  teal: ['#3DD6C3', '#159C8E'] as const,
+};
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+export const S = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+export const R = { sm: 12, md: 18, lg: 24, xl: 32, pill: 999 } as const;
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+export const shadow: ViewStyle = {
+  shadowColor: '#4A2620',
+  shadowOpacity: 0.08,
+  shadowRadius: 18,
+  shadowOffset: { width: 0, height: 8 },
+  elevation: 3,
+};
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const shadowStrong: ViewStyle = {
+  shadowColor: '#C2412F',
+  shadowOpacity: 0.3,
+  shadowRadius: 20,
+  shadowOffset: { width: 0, height: 10 },
+  elevation: 8,
+};
+
+// Altura reservada para la barra de pestañas flotante.
+export const TAB_SPACE = 110;

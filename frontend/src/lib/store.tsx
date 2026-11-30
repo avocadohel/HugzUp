@@ -9,6 +9,7 @@ import {
   type Circle,
   type HugType,
 } from './data';
+import { useAuth } from './auth';
 
 // ---------- Tipos ----------
 
@@ -261,7 +262,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(t);
   }, []);
 
-  const value = useMemo(() => ({ state, dispatch }), [state]);
+  // Con cuenta real, el nombre viene del perfil guardado en Supabase.
+  const { perfil } = useAuth();
+  const nombre = perfil?.nombre;
+  const value = useMemo(() => ({ state: nombre ? { ...state, name: nombre } : state, dispatch }), [state, nombre]);
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
 

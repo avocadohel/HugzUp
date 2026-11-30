@@ -12,12 +12,14 @@ import { Text } from '@/components/text';
 import { Avatar, Button, Card, Chip, Icon, IconBadge, Note, P, Pill, ProgressBar, Row, SectionHeader, Small } from '@/components/ui';
 import { C, G, R, S, TAB_SPACE, shadow } from '@/constants/theme';
 import { CIRCLES, LEVELS, hugTypeById, levelFor, personById, puntoById, type HugType } from '@/lib/data';
+import { useAuth } from '@/lib/auth';
 import { fmtDate, isGolden, useNow, useStore } from '@/lib/store';
 
 const LEVEL_ICON = { Bronce: 'medal-outline', Plata: 'medal', Oro: 'trophy' } as const;
 
 export default function Perfil() {
   const { state, dispatch } = useStore();
+  const { mode, perfil, session, cerrarSesion } = useAuth();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   const now = useNow(10_000);
@@ -163,6 +165,23 @@ export default function Perfil() {
           </Card>
 
           {/* Demo */}
+          {/* Cuenta */}
+          <SectionHeader title="Tu cuenta" />
+          {mode === 'real' ? (
+            <Card>
+              <Row style={{ gap: 12 }}>
+                <IconBadge name="person-circle" color={C.teal} bg={C.tealSoft} size={40} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontWeight: '800', color: C.ink }}>{perfil?.nombre}</Text>
+                  <Small>{session?.user.email}</Small>
+                </View>
+              </Row>
+              <Button small variant="ghost" icon="log-out-outline" title="Cerrar sesión" onPress={cerrarSesion} style={{ marginTop: 6 }} />
+            </Card>
+          ) : (
+            <Note icon="flask">Estás en modo demo: no hay cuenta ni servidor. Para usar cuentas reales, sigue docs/SUPABASE.md.</Note>
+          )}
+
           <SectionHeader title="Ajustes de la demo" />
           <Card>
             <Row style={{ gap: 12 }}>

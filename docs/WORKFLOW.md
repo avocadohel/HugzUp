@@ -8,15 +8,26 @@ Guía para trabajar juntas en HugzUp de forma organizada.
 - **Pull Requests**: Para revisar código antes de mergear
 - **Discussiones** (opcional): Para ideas y preguntas
 
+## Ramas
+
+| Rama | Para qué sirve | Quién la cambia |
+|---|---|---|
+| `main` | Versión estable: la que se publica en App Store y Google Play | Solo PR desde `develop` (o un `hotfix/`) |
+| `develop` | Lo último que funciona: la que probamos en el día a día | PR desde las ramas de trabajo |
+| `feature/…`, `bugfix/…`, `docs/…` | Una tarea concreta. Se borra al terminar | Quien hace la tarea |
+| `hotfix/…` | Arreglo urgente de la app publicada. Sale de `main` y vuelve a `main` y a `develop` | Quien lo arregla |
+
+**No hay ramas separadas para Android e iOS.** Con Expo, el mismo código sirve para los dos. Las diferencias se resuelven dentro del código (`Platform.OS` o archivos `.ios.tsx` / `.android.tsx`). Antes de juntar un PR, pruébalo en los dos si es posible.
+
 ## Proceso de desarrollo
 
 ### 1️⃣ Crear una rama
 
-Antes de empezar cualquier trabajo, crea una rama desde `main`:
+Antes de empezar cualquier trabajo, crea una rama desde `develop`:
 
 ```bash
-git checkout main
-git pull origin main
+git checkout develop
+git pull origin develop
 git checkout -b feature/nombre-descriptivo
 ```
 
@@ -39,7 +50,7 @@ git push origin feature/nombre-descriptivo
 
 En GitHub:
 1. Abre un **New Pull Request**
-2. Compara tu rama con `main`
+2. Elige `develop` como rama de destino (**base**), no `main`
 3. Escribe descripción clara (qué hace, por qué, cómo probar)
 4. Asigna a tu colaboradora para review
 
@@ -55,9 +66,10 @@ Por qué es necesario este cambio
 Pasos para verificar que funciona
 
 ## Checklist
-- [ ] Código probado localmente
+- [ ] Probado en Android
+- [ ] Probado en iPhone
 - [ ] Documentación actualizada (si aplica)
-- [ ] Sin conflictos con main
+- [ ] Sin conflictos con develop
 ```
 
 ### 4️⃣ Review y aprobación
@@ -66,31 +78,27 @@ Pasos para verificar que funciona
 - Puede pedir cambios con comentarios
 - Si todo está bien, aprueba el PR
 
-### 5️⃣ Mergear a main
+### 5️⃣ Juntar en develop
 
-Una vez aprobado:
-```bash
-# En GitHub, usa "Squash and merge" para mantener historial limpio
-# O localmente:
-git checkout main
-git pull origin main
-git merge feature/nombre-descriptivo
-git push origin main
-```
+Una vez aprobado, en GitHub usa **Squash and merge** y borra la rama.
+
+### 6️⃣ Publicar una versión
+
+Cuando `develop` esté probada, abre un PR de `develop` a `main` y usa **Create a merge commit** (no *Squash*, para que las dos ramas no se desincronicen).
 
 ## Resolver conflictos
 
 Si hay conflictos al mergear:
 
 ```bash
-# Actualiza tu rama con main
+# Actualiza tu rama con develop
 git fetch origin
-git merge origin/main
+git merge origin/develop
 
 # Resuelve conflictos manualmente en tu editor
 # Después:
 git add .
-git commit -m "fix: resolver conflictos con main"
+git commit -m "fix: resolver conflictos con develop"
 git push origin feature/nombre-descriptivo
 ```
 
@@ -99,9 +107,8 @@ git push origin feature/nombre-descriptivo
 Antes de empezar trabajo nuevo:
 
 ```bash
-git checkout main
-git fetch origin
-git pull origin main
+git checkout develop
+git pull origin develop
 ```
 
 ## Recomendaciones
@@ -115,7 +122,7 @@ git pull origin main
 ❌ **Evita**
 - Mergear cambios sin review
 - Commits muy grandes con muchos cambios
-- Push directo a main
+- Push directo a main o develop
 - Mensajes de commit vagos ("arreglé cosas")
 
 ## Tareas frecuentes
@@ -123,13 +130,11 @@ git pull origin main
 ### Descartar cambios locales
 ```bash
 git checkout -- archivo.txt
-# O todos:
-git reset --hard origin/main
 ```
 
 ### Ver commits de una rama
 ```bash
-git log main..feature/mi-rama
+git log develop..feature/mi-rama
 ```
 
 ### Cambiar de rama sin commitear

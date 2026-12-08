@@ -108,7 +108,7 @@ cd ../backend
 3. **Push**: `git push origin feature/descripcion-corta`
 4. **Pull Request**: Abre PR en GitHub con descripción
 5. **Review**: El otro colaborador revisa y aprueba
-6. **Merge**: Se integra a `main`
+6. **Merge**: Se integra a `develop`
 
 ### Convenciones de commits
 ```
@@ -125,7 +125,7 @@ Ejemplo: `git commit -m "feat: agregar autenticación con Google"`
 
 ### Ramas principales
 - **main**: Versión estable, lista para producción
-- **develop**: Rama de desarrollo (opcional)
+- **develop**: Rama de desarrollo, de donde salen las ramas de trabajo
 - **feature/***: Nuevas funcionalidades
 - **bugfix/***: Correcciones de errores
 

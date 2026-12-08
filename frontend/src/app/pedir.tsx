@@ -179,7 +179,7 @@ export default function Pedir() {
 
       {stepName === 'Tipo' && (
         <>
-          <H2>¿Qué abrazo necesitas?</H2>
+          <H2>¿Qué abrazo quieres?</H2>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {HUG_TYPES.map((t) => (
               <Pressable
